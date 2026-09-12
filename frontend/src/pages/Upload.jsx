@@ -5,6 +5,7 @@ const Upload = () => {
   const [code, setCode] = useState('')
   const [error, setError] = useState('')
   const [isUploading, setIsUploading] = useState(false)
+  const [isCopied, setIsCopied] = useState(false)
 
   const handleSubmit = async (event) => {
     event.preventDefault()
@@ -31,6 +32,16 @@ const Upload = () => {
     }
   }
 
+  const copyToClipboard = async ()=>{
+    try{
+      await navigator.clipboard.writeText(code)
+      setIsCopied(true)
+      setTimeout(() => setIsCopied(false), 2000) // Reset the copied state after 2 seconds
+    } catch (error) {
+      console.error('Failed to copy code to clipboard:', error)
+    }
+  }
+
   return (
     <div className="flex flex-col items-center bg-gray-100 px-4 py-12">
       <form onSubmit={handleSubmit} className="w-full max-w-lg rounded-lg bg-white p-6 shadow">
@@ -51,7 +62,7 @@ const Upload = () => {
         >
           {isUploading ? 'Uploading...' : 'Upload'}
         </button>
-        {code && <p className="mt-4 rounded-md bg-green-50 p-3 text-green-800">Your code: <strong>{code}</strong></p>}
+        {code && <p className="mt-4 rounded-md bg-green-50 p-3 text-green-800">Your code: <strong>{code}</strong> <button type="button" className="mt-4 rounded-md bg-blue-600 px-4 py-2 text-white " onClick={copyToClipboard}>{isCopied?'Copied!':'Copy'}</button></p>}
         {error && <p className="mt-4 text-red-600">{error}</p>}
       </form>
     </div>

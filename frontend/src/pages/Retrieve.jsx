@@ -5,6 +5,7 @@ const Retrieve = () => {
   const [content, setContent] = useState('')
   const [error, setError] = useState('')
   const [isRetrieving, setIsRetrieving] = useState(false)
+  const [isCopied, setIsCopied] = useState(false)
 
   const handleSubmit = async (event) => {
     event.preventDefault()
@@ -21,6 +22,16 @@ const Retrieve = () => {
       setError(retrieveError.message)
     } finally {
       setIsRetrieving(false)
+    }
+  }
+
+  const copyToClipboard = async ()=>{
+    try{
+      await navigator.clipboard.writeText(content)
+      setIsCopied(true)
+      setTimeout(() => setIsCopied(false), 2000) // Reset the copied state after 2 seconds
+    } catch (error) {
+      console.error('Failed to copy code to clipboard:', error)
     }
   }
 
@@ -45,7 +56,7 @@ const Retrieve = () => {
         >
           {isRetrieving ? 'Retrieving...' : 'Retrieve'}
         </button>
-        {content && <pre className="mt-4 whitespace-pre-wrap rounded-md bg-gray-100 p-3 font-sans">{content}</pre>}
+        {content && <pre className="mt-4 whitespace-pre-wrap rounded-md bg-gray-100 p-3 font-sans">{content} <button type="button" className="mt-4 rounded-md bg-blue-600 px-4 py-2 text-white " onClick={copyToClipboard}>{isCopied?'Copied!':'Copy'}</button></pre>}
         {error && <p className="mt-4 text-red-600">{error}</p>}
       </form>
     </div>
