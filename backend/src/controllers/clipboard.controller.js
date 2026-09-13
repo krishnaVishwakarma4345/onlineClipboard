@@ -1,15 +1,18 @@
 import ApiError from "../utils/ApiError.js";
 import ApiResponse from "../utils/ApiResponse.js";
 import Clipboard from "../models/clipboard.models.js";
+import uploadOnCloudinary from "../utils/uploadOnCloudinary.js";
 
 
-const AddClipboard = async (req, res) =>{
+const AddTextToClipboard = async (req, res) =>{
     const { content } = req.body;
     if(!content){
         throw new ApiError(400, "Content is required", )
     }
+    const type = "text";
     const code = Math.floor(100000 + Math.random() * 900000); // Generate a random 6-digit code
     const newClipboard = await Clipboard.create({
+        type,
         content,
         code
     });
@@ -22,6 +25,38 @@ const AddClipboard = async (req, res) =>{
     return res
         .status(201)
         .json(new ApiResponse(201, "Clipboard created successfully", createdClipboard));
+}
+
+const AddImageToClipboard = async (req, res) =>{
+    const imagePaths =req.files.map(file => file.path);
+
+    if(!imagePaths || imagePaths.length === 0){
+        throw new ApiError(400, "At least one image is required");
+    }
+
+    const uploadedImageUrls =[];
+    for(const path of imagePaths){
+        const response = await uploadOnCloudinary(path);
+        if(!response){
+            throw new ApiError(500, "Failed to upload image to cloudinary");
+        }
+        uploadedImageUrls.push(response.secure_url);
+    }
+
+    const type = "image";
+    const code = Math.floor(100000 + Math.random() * 900000); // Generate a random 6-digit code
+    const newClipboard = await Clipboard.create({
+        type,
+        imageUrl: uploadedImageUrls,
+        code
+    })
+
+    const createdClipboard= await Clipboard.findOne({code});
+    if(!createdClipboard){
+        throw new ApiError(500, "Failed to create clipboard");
+    }
+
+    return res.status(201).json(new ApiResponse(201, "Clipboard created successfully", createdClipboard));
 }
 
 const GetClipboard = async (req, res) =>{
@@ -37,4 +72,4 @@ const GetClipboard = async (req, res) =>{
         .json(new ApiResponse(200, "Clipboard retrieved successfully", clipboard));
 }
 
-export { AddClipboard, GetClipboard };
+export { AddTextToClipboard, GetClipboard, AddImageToClipboard }

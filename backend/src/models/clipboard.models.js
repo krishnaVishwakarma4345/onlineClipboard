@@ -1,10 +1,21 @@
 import mongoose, { Schema } from 'mongoose';
 
 const clipboardSchema = new Schema({
-    content:{
+    type:{
         type: String,
+        enum: ['text', 'image'],
         required: true
     },
+    content:{
+        type: String,
+        default: null
+    },
+    imageUrl:[
+        {
+        type: String,
+        default: null
+    }
+    ],
     code:{
         type: Number,
         required: true,
