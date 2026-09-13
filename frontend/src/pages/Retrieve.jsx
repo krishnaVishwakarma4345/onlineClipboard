@@ -13,7 +13,7 @@ const Retrieve = () => {
     setContent('')
     setIsRetrieving(true)
     try {
-      const response = await fetch(`http://localhost:8000/api/clipboard/${code}`)
+      const response = await fetch(`http://192.168.31.145:8000/api/clipboard/${code}`)
       const result = await response.json()
       if (!response.ok) throw new Error(result.message || 'Unable to retrieve clipboard')
 
