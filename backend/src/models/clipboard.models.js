@@ -10,12 +10,14 @@ const clipboardSchema = new Schema({
         type: String,
         default: null
     },
-    imageUrl:[
-        {
+    imageUrl:{
         type: String,
         default: null
-    }
-    ],
+    },
+    imagePublicId:{
+        type: String,
+        default: null
+    },
     code:{
         type: Number,
         required: true,
@@ -32,7 +34,7 @@ const clipboardSchema = new Schema({
     }
 })
 
-clipboardSchema.index({ expiresAt: 1 }, { expireAfterSeconds: 0 });
+// clipboardSchema.index({ expiresAt: 1 }, { expireAfterSeconds: 0 });
 
 const Clipboard = mongoose.model('Clipboard', clipboardSchema);
 export default Clipboard;

@@ -1,7 +1,7 @@
 import ApiError from "../utils/ApiError.js";
 import ApiResponse from "../utils/ApiResponse.js";
 import Clipboard from "../models/clipboard.models.js";
-import uploadOnCloudinary from "../utils/uploadOnCloudinary.js";
+import {uploadOnCloudinary} from "../services/uploadOnCloudinary.js";
 
 
 const AddTextToClipboard = async (req, res) =>{
@@ -28,27 +28,24 @@ const AddTextToClipboard = async (req, res) =>{
 }
 
 const AddImageToClipboard = async (req, res) =>{
-    const imagePaths =req.files.map(file => file.path);
-
-    if(!imagePaths || imagePaths.length === 0){
+    const imagePaths =req.file.path;
+    if(!imagePaths){
         throw new ApiError(400, "At least one image is required");
     }
 
-    const uploadedImageUrls =[];
-    for(const path of imagePaths){
-        const response = await uploadOnCloudinary(path);
-        if(!response){
-            throw new ApiError(500, "Failed to upload image to cloudinary");
-        }
-        uploadedImageUrls.push(response.secure_url);
+
+    const response = await uploadOnCloudinary(imagePaths);
+    if(!response){
+        throw new ApiError(500, "Failed to upload image to cloudinary");
     }
 
     const type = "image";
     const code = Math.floor(100000 + Math.random() * 900000); // Generate a random 6-digit code
     const newClipboard = await Clipboard.create({
         type,
-        imageUrl: uploadedImageUrls,
-        code
+        imageUrl: response.secure_url,
+        code,
+        imagePublicId: response.public_id
     })
 
     const createdClipboard= await Clipboard.findOne({code});
@@ -63,7 +60,7 @@ const GetClipboard = async (req, res) =>{
     const { code } = req.params;
     const clipboard = await Clipboard.findOne({ code });
 
-    if(!clipboard){
+    if(!clipboard || (clipboard.expiresAt && clipboard.expiresAt < new Date())){
         throw new ApiError(404, "Clipboard not found");
     }
 

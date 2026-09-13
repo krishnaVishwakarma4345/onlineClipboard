@@ -5,7 +5,7 @@ import {upload} from "../middleware/multer.middleware.js";
 const router = Router();
 
 router.route("/textClipboard").post(AddTextToClipboard);
-router.route("/imageClipboard").post(upload.array("image",10) ,AddImageToClipboard);
+router.route("/imageClipboard").post(upload.single("image") ,AddImageToClipboard);
 
 router.route("/clipboard/:code").get(GetClipboard);
 
