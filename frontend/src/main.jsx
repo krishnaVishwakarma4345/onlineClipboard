@@ -11,6 +11,7 @@ const router = createBrowserRouter(
   createRoutesFromElements(
     <Route path="/" element={<Layout />}>
       <Route path="/" element={<Upload />} />
+      <Route path="/retrieve/:code" element={<Retrieve />} />
       <Route path="/retrieve" element={<Retrieve />} />
     </Route>
   )

@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import {QRCodeSVG} from 'qrcode.react'
+
 
 const Upload = () => {
   const [content, setContent] = useState('')
@@ -14,7 +16,7 @@ const Upload = () => {
     setIsUploading(true)
 
     try {
-      const response = await fetch(`http://192.168.31.145:8000/api/clipboard`, {
+      const response = await fetch(`http://192.168.31.145:8000/api/textClipboard`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ content }),
@@ -62,8 +64,34 @@ const Upload = () => {
         >
           {isUploading ? 'Uploading...' : 'Upload'}
         </button>
-        {code && <p className="mt-4 rounded-md bg-green-50 p-3 text-green-800">Your code: <strong>{code}</strong> <button type="button" className="mt-4 rounded-md bg-blue-600 px-4 py-2 text-white " onClick={copyToClipboard}>{isCopied?'Copied!':'Copy'}</button></p>}
+        {code && (
+          <div className="mt-6 flex flex-col items-center">
+            <p className="mt-4 rounded-md bg-green-50 p-3 text-green-800">
+              Your code: <strong>{code} </strong>
+
+              <button
+                type="button"
+                className="mt-4 rounded-md bg-blue-600 px-4 py-2 text-white"
+                onClick={copyToClipboard}
+              >
+                {isCopied ? 'Copied!' : 'Copy'}
+              </button>
+            </p>
+
+            <h2 className="mt-4 text-lg font-semibold">
+              Scan the QR code to retrieve your text
+            </h2>
+
+            <div className="mt-4">
+              <QRCodeSVG
+                value={`http://192.168.31.145:5173/retrieve/${code}`}
+                size={200}
+              />
+            </div>
+          </div>
+        )}
         {error && <p className="mt-4 text-red-600">{error}</p>}
+
       </form>
     </div>
   )

@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
+import { useParams } from 'react-router-dom'
 
 const Retrieve = () => {
   const [code, setCode] = useState('')
@@ -6,14 +7,14 @@ const Retrieve = () => {
   const [error, setError] = useState('')
   const [isRetrieving, setIsRetrieving] = useState(false)
   const [isCopied, setIsCopied] = useState(false)
+  const { code: urlCode } = useParams()
 
-  const handleSubmit = async (event) => {
-    event.preventDefault()
+  const retrieveClipboard = async (clipboardCode) => {
     setError('')
     setContent('')
     setIsRetrieving(true)
     try {
-      const response = await fetch(`http://192.168.31.145:8000/api/clipboard/${code}`)
+      const response = await fetch(`http://192.168.31.145:8000/api/clipboard/${clipboardCode}`)
       const result = await response.json()
       if (!response.ok) throw new Error(result.message || 'Unable to retrieve clipboard')
 
@@ -34,6 +35,18 @@ const Retrieve = () => {
       console.error('Failed to copy code to clipboard:', error)
     }
   }
+
+  const handleSubmit = (event) => {
+    event.preventDefault()
+    retrieveClipboard(code)
+  }
+
+  useEffect(()=>{
+    if(urlCode){
+      setCode(urlCode)
+      retrieveClipboard(urlCode)
+    }
+  },[urlCode])
 
   return (
     <div className="flex flex-col items-center bg-gray-100 px-4 py-12">
