@@ -31,7 +31,7 @@ const UploadText = () => {
     }
   }
 
-  const handleSubmitretrieve = (event) => {
+  const handleSubmitRetrieve = (event) => {
     event.preventDefault()
     retrieveClipboard(code)
   }
@@ -44,7 +44,7 @@ const UploadText = () => {
     }
   },[urlCode])
 
-  const handleSubmit = async (event) => {
+  const handleSubmitUpload = async (event) => {
     event.preventDefault()
     setError('')
     setCode('')
@@ -69,9 +69,9 @@ const UploadText = () => {
     }
   }
 
-  const copyToClipboard = async ()=>{
+  const copyToClipboard = async (data)=>{
     try{
-      await navigator.clipboard.writeText(code)
+      await navigator.clipboard.writeText(data)
       setIsCopied(true)
       setTimeout(() => setIsCopied(false), 2000) // Reset the copied state after 2 seconds
     } catch (error) {
@@ -84,7 +84,7 @@ const UploadText = () => {
       
       <SwitchButton upload={upload} setUpload={setUpload} />
       
-      {upload ? <form onSubmit={handleSubmit} className="w-full max-w-lg rounded-lg border border-slate-800 bg-slate-900 p-6 shadow-lg shadow-slate-950/30">
+      {upload ? <form onSubmit={handleSubmitUpload} className="w-full max-w-lg rounded-lg border border-slate-800 bg-slate-900 p-6 shadow-lg shadow-slate-950/30">
         <h1 className="mb-2 text-2xl font-bold">Upload Text clipboard</h1>
         <p className="mb-6 text-slate-400">Save text and share the generated code.</p>
         <textarea
@@ -110,7 +110,7 @@ const UploadText = () => {
               <button
                 type="button"
                 className="mt-4 rounded-md bg-cyan-400 px-4 py-2 font-semibold text-slate-950"
-                onClick={copyToClipboard}
+                onClick={() => copyToClipboard(code)}
               >
                 {isCopied ? 'Copied!' : 'Copy'}
               </button>
@@ -120,7 +120,7 @@ const UploadText = () => {
               Scan the QR code to retrieve your text
             </h2>
 
-            <div className="mt-4">
+            <div className="mt-4 p-2 bg-white rounded-lg shadow-lg">
               <QRCodeSVG
                 value={`http://192.168.31.145:5173/retrieve/${code}`}
                 size={200}
@@ -132,7 +132,7 @@ const UploadText = () => {
 
       </form> 
       : 
-      <form onSubmit={handleSubmitretrieve} className="w-full max-w-lg rounded-lg border border-slate-800 bg-slate-900 p-6 shadow-lg shadow-slate-950/30">
+      <form onSubmit={handleSubmitRetrieve} className="w-full max-w-lg rounded-lg border border-slate-800 bg-slate-900 p-6 shadow-lg shadow-slate-950/30">
         <h1 className="mb-2 text-2xl font-bold">Retrieve clipboard</h1>
         <p className="mb-6 text-slate-400">Enter the six-digit code for your saved text.</p>
         <input
@@ -151,7 +151,9 @@ const UploadText = () => {
         >
           {isRetrieving ? 'Retrieving...' : 'Retrieve'}
         </button>
-        {content && <pre className="mt-4 whitespace-pre-wrap rounded-md bg-slate-950 p-3 font-sans text-slate-300">{content} <button type="button" className="mt-4 rounded-md bg-cyan-400 px-4 py-2 font-semibold text-slate-950 " onClick={copyToClipboard}>{isCopied?'Copied!':'Copy'}</button></pre>}
+        {content && <div className="mt-4 whitespace-pre-wrap rounded-md bg-slate-950 p-3 font-sans text-slate-300">
+          <pre className="mt-4 whitespace-pre-wrap rounded-md bg-slate-950 p-3 font-sans text-slate-300">{content}</pre>
+          <button type="button" className="mt-4 rounded-md bg-cyan-400 px-4 py-2 font-semibold text-slate-950 " onClick={ () => copyToClipboard(content)}>{isCopied?'Copied!':'Copy'}</button></div>}
         {error && <p className="mt-4 text-red-600">{error}</p>}
       </form> }
     </div>
