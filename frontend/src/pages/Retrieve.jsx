@@ -49,10 +49,10 @@ const Retrieve = () => {
   },[urlCode])
 
   return (
-    <div className="flex flex-col items-center bg-gray-100 px-4 py-12">
-      <form onSubmit={handleSubmit} className="w-full max-w-lg rounded-lg bg-white p-6 shadow">
+    <div className="flex flex-col items-center bg-slate-950 px-4 py-12 text-slate-100 min-h-lvh">
+      <form onSubmit={handleSubmit} className="w-full max-w-lg rounded-lg border border-slate-800 bg-slate-900 p-6 shadow-lg shadow-slate-950/30">
         <h1 className="mb-2 text-2xl font-bold">Retrieve clipboard</h1>
-        <p className="mb-6 text-gray-600">Enter the six-digit code for your saved text.</p>
+        <p className="mb-6 text-slate-400">Enter the six-digit code for your saved text.</p>
         <input
           value={code}
           onChange={(event) => setCode(event.target.value.replace(/\D/g, '').slice(0, 6))}
@@ -60,16 +60,16 @@ const Retrieve = () => {
           pattern="[0-9]{6}"
           placeholder="123456"
           required
-          className="w-full rounded-md border border-gray-300 p-3"
+          className="w-full rounded-md border border-slate-700 bg-slate-950 p-3 text-slate-100 placeholder:text-slate-500"
         />
         <button
           type="submit"
           disabled={isRetrieving}
-          className="mt-4 rounded-md bg-blue-600 px-4 py-2 text-white disabled:cursor-not-allowed disabled:opacity-50"
+          className="mt-4 rounded-md bg-cyan-400 px-4 py-2 font-semibold text-slate-950 disabled:cursor-not-allowed disabled:opacity-50"
         >
           {isRetrieving ? 'Retrieving...' : 'Retrieve'}
         </button>
-        {content && <pre className="mt-4 whitespace-pre-wrap rounded-md bg-gray-100 p-3 font-sans">{content} <button type="button" className="mt-4 rounded-md bg-blue-600 px-4 py-2 text-white " onClick={copyToClipboard}>{isCopied?'Copied!':'Copy'}</button></pre>}
+        {content && <pre className="mt-4 whitespace-pre-wrap rounded-md bg-slate-950 p-3 font-sans text-slate-300">{content} <button type="button" className="mt-4 rounded-md bg-cyan-400 px-4 py-2 font-semibold text-slate-950 " onClick={copyToClipboard}>{isCopied?'Copied!':'Copy'}</button></pre>}
         {error && <p className="mt-4 text-red-600">{error}</p>}
       </form>
     </div>

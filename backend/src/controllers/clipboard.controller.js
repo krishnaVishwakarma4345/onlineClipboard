@@ -29,8 +29,14 @@ const AddTextToClipboard = async (req, res) =>{
 
 const AddImageToClipboard = async (req, res) =>{
     const imagePaths =req.file.path;
+    const imageSize =req.file.size;
+    const mimeType =req.file.mimetype;
     if(!imagePaths){
         throw new ApiError(400, "At least one image is required");
+    }
+
+    if((imageSize > 5 * 1024 * 1024) || (mimeType !== "image/jpeg" && mimeType !== "image/png" && mimeType !== "image/webp")){
+        throw new ApiError(400, "File size should be less than 5MB and only JPEG, PNG, or WEBP formats are allowed");
     }
 
 

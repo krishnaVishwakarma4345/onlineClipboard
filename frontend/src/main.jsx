@@ -4,13 +4,19 @@ import './index.css'
 import App from './App.jsx'
 import {createBrowserRouter, RouterProvider, Route, createRoutesFromElements} from 'react-router-dom';
 import Layout from './Layout.jsx';
-import Upload from './pages/Upload.jsx';
+import UploadText from './pages/UploadText.jsx';
 import Retrieve from './pages/Retrieve.jsx';
+import UploadImage from './pages/UploadImage.jsx';
+import Home from './pages/Home.jsx';
 
 const router = createBrowserRouter(
   createRoutesFromElements(
     <Route path="/" element={<Layout />}>
-      <Route path="/" element={<Upload />} />
+      <Route path="/" element={<Home />} />
+      <Route path="/text" element={<UploadText />} />
+      <Route path="/image" element={<UploadImage />} />
+      <Route path="/text/:code" element={<UploadText />} />
+      <Route path="/image/:code" element={<UploadImage />} />
       <Route path="/retrieve/:code" element={<Retrieve />} />
       <Route path="/retrieve" element={<Retrieve />} />
     </Route>

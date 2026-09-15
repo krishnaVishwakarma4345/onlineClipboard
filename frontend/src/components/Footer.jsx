@@ -4,7 +4,7 @@ const Footer = () => {
   return (
     <div>
         {/* //create a responsive footer for online clipboard app */}
-        <footer className="bg-gray-800 text-white p-4">
+        <footer className="border-t border-slate-800 bg-slate-950 p-4 text-slate-400">
             {/* add contact details and gmail */}
             <div className="container mx-auto">
                 <div className="flex items-center justify-center">
