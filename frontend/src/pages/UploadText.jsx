@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { useParams } from 'react-router-dom'
 import {QRCodeSVG} from 'qrcode.react'
 import SwitchButton from '../components/SwitchButton.jsx'
-
+import copyToClipboard from '../utils/copyToClipboard.js'
 
 const UploadText = () => {
   const [content, setContent] = useState('')
@@ -69,16 +69,6 @@ const UploadText = () => {
     }
   }
 
-  const copyToClipboard = async (data)=>{
-    try{
-      await navigator.clipboard.writeText(data)
-      setIsCopied(true)
-      setTimeout(() => setIsCopied(false), 2000) // Reset the copied state after 2 seconds
-    } catch (error) {
-      console.error('Failed to copy code to clipboard:', error)
-    }
-  }
-
   return (
     <div className="flex min-h-lvh flex-col items-center gap-8 bg-slate-950 px-4 py-12 text-slate-100">
       
@@ -110,7 +100,7 @@ const UploadText = () => {
               <button
                 type="button"
                 className="mt-4 rounded-md bg-cyan-400 px-4 py-2 font-semibold text-slate-950"
-                onClick={() => copyToClipboard(code)}
+                onClick={() => copyToClipboard({ data: code, method: setIsCopied })}
               >
                 {isCopied ? 'Copied!' : 'Copy'}
               </button>
@@ -153,7 +143,7 @@ const UploadText = () => {
         </button>
         {content && <div className="mt-4 whitespace-pre-wrap rounded-md bg-slate-950 p-3 font-sans text-slate-300">
           <pre className="mt-4 whitespace-pre-wrap rounded-md bg-slate-950 p-3 font-sans text-slate-300">{content}</pre>
-          <button type="button" className="mt-4 rounded-md bg-cyan-400 px-4 py-2 font-semibold text-slate-950 " onClick={ () => copyToClipboard(content)}>{isCopied?'Copied!':'Copy'}</button></div>}
+          <button type="button" className="mt-4 rounded-md bg-cyan-400 px-4 py-2 font-semibold text-slate-950 " onClick={ () => copyToClipboard({ data: content, method: setIsCopied }) }>{isCopied?'Copied!':'Copy'}</button></div>}
         {error && <p className="mt-4 text-red-600">{error}</p>}
       </form> }
     </div>

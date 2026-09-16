@@ -56,7 +56,7 @@ const Home = () => {
                             <Link to="/text" className="block h-full p-6">
                                 <span className="text-3xl font-black text-cyan-400">04</span>
                                 <h3 className="mt-8 text-xl font-bold">Video</h3>
-                                <p className="mt-2 text-sm leading-6 text-slate-400">Keep larger media ready to retrieve when you need it.</p>
+                                <p className="mt-2 text-sm leading-6 text-slate-400">Share videos and other media content with ease.</p>
                             </Link>
                         </div>
                     </div>
@@ -77,7 +77,7 @@ const Home = () => {
                             </div>
                             <div>
                                 <h3 className="text-lg font-bold">Retrieve anywhere</h3>
-                                <p className="mt-2 text-sm leading-6 text-slate-400">Open your content from another device whenever you need it.</p>
+                                <p className="mt-2 text-sm leading-6 text-slate-400">Open your content from another device.</p>
                             </div>
                             <div>
                                 <h3 className="text-lg font-bold">Quick and focused</h3>
