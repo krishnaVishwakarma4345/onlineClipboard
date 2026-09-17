@@ -26,6 +26,11 @@ const clipboardSchema = new Schema({
         type: String,
         default: null
     },
+    resourceType:{
+        type: String,
+        enum: ['image', 'video', 'raw'],
+        default: null
+    },
     code:{
         type: Number,
         required: true,

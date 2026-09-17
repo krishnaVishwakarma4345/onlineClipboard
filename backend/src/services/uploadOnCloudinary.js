@@ -7,11 +7,11 @@ cloudinary.config({
   api_secret: process.env.CLOUDINARY_API_SECRET,
 });
 
-const uploadOnCloudinary = async (localFilePath) =>{
+const uploadOnCloudinary = async (localFilePath,resourceType) =>{
   try{
     if(!localFilePath) return null;
     const response = await cloudinary.uploader.upload(localFilePath,{
-        resource_type: "auto",
+        resource_type: resourceType,
     })
     fs.unlinkSync(localFilePath);
     return response;
@@ -21,9 +21,11 @@ const uploadOnCloudinary = async (localFilePath) =>{
   }
 }
 
-const deleteFromCloudinary = async (publicId) =>{
+const deleteFromCloudinary = async (publicId, resourceType) =>{
   try{
-    const response = await cloudinary.uploader.destroy(publicId);
+    const response = await cloudinary.uploader.destroy(publicId, {
+      resource_type: resourceType
+    });
     return response;
   }catch(error){
     return null;

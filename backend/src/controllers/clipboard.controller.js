@@ -39,8 +39,8 @@ const AddImageToClipboard = async (req, res) =>{
         throw new ApiError(400, "File size should be less than 5MB and only JPEG, PNG, or WEBP formats are allowed");
     }
 
-
-    const response = await uploadOnCloudinary(imagePaths);
+    const resourceType = "image";
+    const response = await uploadOnCloudinary(imagePaths,resourceType);
     if(!response){
         throw new ApiError(500, "Failed to upload image to cloudinary");
     }
@@ -51,7 +51,8 @@ const AddImageToClipboard = async (req, res) =>{
         type,
         imageUrl: response.secure_url,
         code,
-        imagePublicId: response.public_id
+        imagePublicId: response.public_id,
+        resourceType: response.resource_type
     })
 
     const createdClipboard= await Clipboard.findOne({code});
@@ -91,7 +92,8 @@ const AddFileToClipboard = async (req,res) => {
     if(!allowedMimeTypes.includes(mimeType)){
         throw new ApiError(400, "Only PDF, DOC, and DOCX formats are allowed");
     }
-    const response = await uploadOnCloudinary(filePath);
+    const resourceType = "raw";
+    const response = await uploadOnCloudinary(filePath,resourceType);
     if(!response){
         throw new ApiError(500, "Failed to upload file to cloudinary");
     }
@@ -101,7 +103,8 @@ const AddFileToClipboard = async (req,res) => {
         type,
         fileUrl: response.secure_url,
         code,
-        filePublicId: response.public_id
+        filePublicId: response.public_id,
+        resourceType: response.resource_type
     })
     const createdClipboard = await Clipboard.findOne({code});
     if(!createdClipboard){
