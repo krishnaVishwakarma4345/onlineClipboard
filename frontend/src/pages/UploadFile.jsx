@@ -61,7 +61,7 @@ const UploadFile = () => {
         }
     }
 
-    const HandleOnRetrieve = async (event) => {
+    const HandleOnRetrieve = (event) => {
         event.preventDefault()
         retrieveFile(code)
     }

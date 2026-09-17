@@ -32,10 +32,10 @@ const UploadImage = () => {
             method: 'POST',
             body: formData
           })
-          if (!response.ok) {
-            return setError('Failed to upload image. Please try again.')
-          }
           const data = await response.json()
+          if (!response.ok) {
+            return setError(data.message || 'Failed to upload image. Please try again.')
+          }
           setCode(String(data.content.code))
         }catch(err){
           setError(err.message || 'Unable to upload image')
@@ -57,7 +57,7 @@ const UploadImage = () => {
             return setError('Failed to retrieve image. Please check the code and try again.')
           }
           const data = await response.json()
-          setRetrievedImageURL(data.content.imageUrl)
+          setRetrievedImageURL(data.content.fileUrl)
         }catch(err){
           setError(err.message || 'Unable to retrieve image')
         }finally{
