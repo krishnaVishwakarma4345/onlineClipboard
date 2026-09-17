@@ -12,28 +12,87 @@ const UploadFile = () => {
     const [isRetrieving, setIsRetrieving] = useState(false)
     const [isCopied, setIsCopied] = useState(false)
     const [file, setFile] = useState(null)
-    const [fileURL, setFileURL] = useState('')
     const [retrievedFileURL, setRetrievedFileURL] = useState('')
     const { code: urlCode } = useParams()
+
+    const HandleOnUpload = async (event) => {
+        event.preventDefault()
+        if(!file){
+            setError('Please select a file to upload.')
+            return
+        }
+        setIsUploading(true)
+        setError('')
+        setCode('')
+        const formData = new FormData()
+        formData.append('file', file)
+        try{
+            const response = await fetch(`http://192.168.31.145:8000/api/fileClipboard`, {
+                method: 'POST',
+                body: formData
+            })
+            if(!response.ok){
+                return setError('Failed to upload file. Please try again.')
+            }
+            const data = await response.json()
+            setCode(String(data.content.code))
+        }catch(err){
+            setError('An error occurred while uploading the file.')
+        }finally{
+            setIsUploading(false)
+        }
+    }
+
+    const retrieveFile = async (clipboardCode) => {
+        setRetrievedFileURL('')
+        setError('')
+        setIsRetrieving(true)
+        try{
+            const response = await fetch(`http://192.168.31.145:8000/api/clipboard/${clipboardCode}`)
+            if(!response.ok){
+                return setError('Failed to retrieve file. Please try again.')
+            }
+            const data = await response.json()
+            setRetrievedFileURL(data.content.fileUrl)
+        }catch(err){
+            setError('An error occurred while retrieving the file.')
+        }finally{
+            setIsRetrieving(false)
+        }
+    }
+
+    const HandleOnRetrieve = async (event) => {
+        event.preventDefault()
+        retrieveFile(code)
+    }
+    const InputChangeHandler = (event) => {
+        const selectedFile = event.target.files[0];
+        if(!selectedFile) return;
+        setFile(selectedFile);
+    }
+
+    useEffect(()=>{
+        if(urlCode){
+            setCode(urlCode)
+            setUpload(false)
+            retrieveFile(urlCode)
+        }
+    }, [urlCode])
+
   return (
     <div className="flex flex-col items-center bg-slate-950 px-4 py-12 text-slate-100 min-h-lvh gap-8">
         <SwitchButton upload={upload} setUpload={setUpload} />    
         {upload ? (
-            <form className="w-full max-w-lg rounded-lg border border-slate-800 bg-slate-900 p-6 shadow-lg shadow-slate-950/30">
+            <form onSubmit={HandleOnUpload} className="w-full max-w-lg rounded-lg border border-slate-800 bg-slate-900 p-6 shadow-lg shadow-slate-950/30">
                 <h1 className="mb-2 text-2xl font-bold">Upload File</h1>
                 <p className="mb-6 text-slate-400">Save File and share the generated code.</p>
                 <input
-                    onChange={(event) => {}}
+                    onChange={InputChangeHandler}
                     type="file"
-                    accept="file/*"
+                    accept="*/*"
                     className="w-full rounded-md border border-slate-700 bg-slate-950 p-3 text-slate-300 file:mr-4 file:rounded-md file:border-0 file:bg-cyan-400 file:px-3 file:py-2 file:font-semibold file:text-slate-950"
                 />
-                {fileURL && (
-                    <div className="mt-4 flex flex-col items-center">
-                        <p className="mb-2 text-slate-400">Selected File:</p>
-                        <img src={fileURL} alt="Selected" className="max-h-48 rounded-md border border-slate-600" />
-                    </div>
-                )}
+                
                 <button
                     type="submit"
                     disabled={isUploading}
@@ -56,12 +115,12 @@ const UploadFile = () => {
                         </p>
 
                         <h2 className="mt-4 text-lg font-semibold">
-                            Scan the QR code to retrieve your image
+                            Scan the QR code to retrieve your file
                         </h2>
 
                         <div className="mt-4 p-2 bg-white rounded-lg shadow-lg">
                             <QRCodeSVG
-                                value={`http://192.168.31.145:5173/retrieve/${code}`}
+                                value={`http://192.168.31.145:5173/api/clipboard/${code}`}
                                 size={200}
                             />
                         </div>
@@ -70,7 +129,7 @@ const UploadFile = () => {
                 {error && <p className="mt-4 text-red-600">{error }</p>}
             </form>
         ) : (
-            <form className="w-full max-w-lg rounded-lg border border-slate-800 bg-slate-900 p-6 shadow-lg shadow-slate-950/30">
+            <form onSubmit={HandleOnRetrieve} className="w-full max-w-lg rounded-lg border border-slate-800 bg-slate-900 p-6 shadow-lg shadow-slate-950/30">
                 <h1 className="mb-2 text-xl font-bold">Retrieve File</h1>
                 <p className="mb-6 text-slate-400">Enter the six-digit code for your saved file.</p>
                 <input
@@ -91,8 +150,8 @@ const UploadFile = () => {
                 </button>
                 {retrievedFileURL && (
                     <div className="mt-4 flex flex-col items-center">
-                    <p className="mb-2 text-slate-400">Retrieved File:</p>
-                    <img src={retrievedFileURL} alt="Retrieved" className="max-h-80 rounded-md border border-slate-600" />
+                    <p className=" break-all mb-2 text-slate-400">Retrieved File: {retrievedFileURL}
+                        <br /> paste it into your browser to download it.</p>
                     </div>
                 )}
                 {error && <p className="mt-4 text-red-600">{error}</p>} 

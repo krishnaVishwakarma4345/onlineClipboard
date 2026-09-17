@@ -95,10 +95,19 @@ const AddFileToClipboard = async (req,res) => {
     if(!response){
         throw new ApiError(500, "Failed to upload file to cloudinary");
     }
-    return res.status(201).json(new ApiResponse(201, "File uploaded successfully", {
+    const type = "file";
+    const code = Math.floor(100000 + Math.random() * 900000); // Generate a random 6-digit code
+    const newClipboard = await Clipboard.create({
+        type,
         fileUrl: response.secure_url,
+        code,
         filePublicId: response.public_id
-    }));
+    })
+    const createdClipboard = await Clipboard.findOne({code});
+    if(!createdClipboard){
+        throw new ApiError(500, "Failed to create clipboard");
+    }
+    return res.status(201).json(new ApiResponse(201, "Clipboard created successfully", createdClipboard));
 }
 
 const GetClipboard = async (req, res) =>{

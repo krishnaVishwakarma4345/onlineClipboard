@@ -14,6 +14,9 @@ const cleanupExpiredClipboards = async()=>{
         if(clipboard.type === "image" && clipboard.imagePublicId){
             await deleteFromCloudinary(clipboard.imagePublicId);
         }
+        else if(clipboard.type === "file" && clipboard.filePublicId){
+            await deleteFromCloudinary(clipboard.filePublicId);
+        }
         await Clipboard.deleteOne({_id: clipboard._id});
     }
     return;

@@ -39,7 +39,6 @@ const UploadImage = () => {
           setCode(String(data.content.code))
         }catch(err){
           setError(err.message || 'Unable to upload image')
-          setIsUploading(false)  
         }finally{
           setIsUploading(false)
         }

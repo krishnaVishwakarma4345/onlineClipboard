@@ -3,7 +3,7 @@ import mongoose, { Schema } from 'mongoose';
 const clipboardSchema = new Schema({
     type:{
         type: String,
-        enum: ['text', 'image'],
+        enum: ['text', 'image', 'file', 'video'],
         required: true
     },
     content:{
@@ -15,6 +15,14 @@ const clipboardSchema = new Schema({
         default: null
     },
     imagePublicId:{
+        type: String,
+        default: null
+    },
+    fileUrl:{
+        type: String,
+        default: null
+    },
+    filePublicId:{
         type: String,
         default: null
     },
