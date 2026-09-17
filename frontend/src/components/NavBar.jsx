@@ -12,7 +12,9 @@ const NavBar = () => {
                         <Link to="/" className="hover:text-cyan-400">Home</Link>
                         <Link to="/text" className="hover:text-cyan-400">Text</Link>
                         <Link to="/image" className="hover:text-cyan-400">Image</Link>
-                        <Link to="/retrieve" className="hover:text-cyan-400">Retrieve</Link>
+                        <Link to="/file" className="hover:text-cyan-400">File</Link>
+                        <Link to="/video" className="hover:text-cyan-400">Video</Link>
+                        {/* <Link to="/retrieve" className="hover:text-cyan-400">Retrieve</Link> */}
                     </div>
                 </div>
             </div>

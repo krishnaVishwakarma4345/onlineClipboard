@@ -8,7 +8,7 @@ const SwitchButton = (params) => {
         <button
           onClick={() => setUpload(true)}
           className={`rounded-md px-4 py-2 text-white ${
-            !upload ? 'bg-slate-800 text-slate-400' : 'bg-cyan-400 text-slate-950'
+            upload ? 'bg-slate-800 text-slate-400' : 'bg-cyan-400 text-slate-950'
           }`}
         >
           Upload
@@ -16,7 +16,7 @@ const SwitchButton = (params) => {
         <button
           onClick={() => setUpload(false)}
           className={`rounded-md px-4 py-2 text-white ${
-            !upload ? 'bg-cyan-400 text-slate-950' : 'bg-slate-800 text-slate-400'
+            upload ? 'bg-cyan-400 text-slate-950' : 'bg-slate-800 text-slate-400'
           }`}
         >
           Retrieve

@@ -62,6 +62,45 @@ const AddImageToClipboard = async (req, res) =>{
     return res.status(201).json(new ApiResponse(201, "Clipboard created successfully", createdClipboard));
 }
 
+const AddFileToClipboard = async (req,res) => {
+    const filePath = req.file.path;
+    const fileSize = req.file.size;
+    const mimeType = req.file.mimetype;
+    const allowedMimeTypes = [
+        // PDF
+        "application/pdf",
+
+        // Word
+        "application/msword",
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+
+        // Excel
+        "application/vnd.ms-excel",
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+
+        // PowerPoint
+        "application/vnd.ms-powerpoint",
+        "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+    ];
+    if(!filePath){
+        throw new ApiError(400, "At least one file is required");
+    }
+    if(fileSize > 10 * 1024 * 1024){
+        throw new ApiError(400, "File size should be less than 10MB");
+    }
+    if(!allowedMimeTypes.includes(mimeType)){
+        throw new ApiError(400, "Only PDF, DOC, and DOCX formats are allowed");
+    }
+    const response = await uploadOnCloudinary(filePath);
+    if(!response){
+        throw new ApiError(500, "Failed to upload file to cloudinary");
+    }
+    return res.status(201).json(new ApiResponse(201, "File uploaded successfully", {
+        fileUrl: response.secure_url,
+        filePublicId: response.public_id
+    }));
+}
+
 const GetClipboard = async (req, res) =>{
     const { code } = req.params;
     const clipboard = await Clipboard.findOne({ code });
@@ -75,4 +114,4 @@ const GetClipboard = async (req, res) =>{
         .json(new ApiResponse(200, "Clipboard retrieved successfully", clipboard));
 }
 
-export { AddTextToClipboard, GetClipboard, AddImageToClipboard }
+export { AddTextToClipboard, GetClipboard, AddImageToClipboard, AddFileToClipboard };

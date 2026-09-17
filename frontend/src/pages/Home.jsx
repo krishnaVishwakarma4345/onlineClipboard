@@ -46,14 +46,14 @@ const Home = () => {
                             </Link>
                         </div>
                         <div className="rounded-2xl border border-slate-800 bg-slate-900 transition-colors hover:border-cyan-400">
-                            <Link to="/text" className="block h-full p-6">
+                            <Link to="/file" className="block h-full p-6">
                                 <span className="text-3xl font-black text-cyan-400">03</span>
                                 <h3 className="mt-8 text-xl font-bold">File</h3>
                                 <p className="mt-2 text-sm leading-6 text-slate-400">Send documents and useful files without extra steps.</p>
                             </Link>
                         </div>
                         <div className="rounded-2xl border border-slate-800 bg-slate-900 transition-colors hover:border-cyan-400">
-                            <Link to="/text" className="block h-full p-6">
+                            <Link to="/video" className="block h-full p-6">
                                 <span className="text-3xl font-black text-cyan-400">04</span>
                                 <h3 className="mt-8 text-xl font-bold">Video</h3>
                                 <p className="mt-2 text-sm leading-6 text-slate-400">Share videos and other media content with ease.</p>
