@@ -52,9 +52,9 @@ const AddImageToClipboard = async (req, res) =>{
         fileUrl: response.secure_url,
         code,
         filePublicId: response.public_id,
-        resourceType: response.resource_type
+        resourceType: response.resource_type,
+        fileName: req.file.originalname
     })
-
     const createdClipboard= await Clipboard.findOne({code});
     if(!createdClipboard){
         throw new ApiError(500, "Failed to create clipboard");
@@ -104,7 +104,8 @@ const AddFileToClipboard = async (req,res) => {
         fileUrl: response.secure_url,
         code,
         filePublicId: response.public_id,
-        resourceType: response.resource_type
+        resourceType: response.resource_type,
+        fileName: req.file.originalname
     })
     const createdClipboard = await Clipboard.findOne({code});
     if(!createdClipboard){
@@ -145,7 +146,8 @@ const AddVideoToClipboard = async (req,res) => {
         fileUrl: response.secure_url,
         code,
         filePublicId: response.public_id,
-        resourceType: response.resource_type
+        resourceType: response.resource_type,
+        fileName: req.file.originalname
     })
     const createdClipboard = await Clipboard.findOne({code});
     if(!createdClipboard){

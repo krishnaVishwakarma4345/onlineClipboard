@@ -13,6 +13,7 @@ const UploadVideo = () => {
   const [error, setError] = useState('');
   const [file, setFile] = useState(null);
   const [retrievedURL, setRetrievedURL] = useState('');
+  const [retrievedFileName, setRetrievedFileName] = useState('');
   const {code: urlCode} = useParams()
 
   const retrieveFile = async (clipboardCode)=>{
@@ -25,6 +26,7 @@ const UploadVideo = () => {
       if(!response.ok){
         return setError('Failed to retrieve video. Please try again.')
       } 
+      setRetrievedFileName(data.content.fileName)
       setRetrievedURL(data.content.fileUrl)
     } catch (error) {
       setError('An error occurred while retrieving the video.')  
@@ -151,8 +153,15 @@ const UploadVideo = () => {
           </button>
           {retrievedURL && (
             <div className="mt-4 flex flex-col items-center">
-            <p className=" break-all mb-2 text-slate-400">Retrieved File: {retrievedURL}
-                <br /> paste it into your browser to download it.</p>
+              <p className="mb-2 text-slate-400">Retrieved Video:</p>
+              <video src={retrievedURL} controls className="max-h-80 rounded-md border border-slate-600" />
+              <a
+                href={retrievedURL}
+                download={retrievedFileName}
+                className="mt-2 rounded-md bg-cyan-400 px-4 py-2 font-semibold text-slate-950 hover:bg-cyan-500"
+              >
+                Download
+              </a>
             </div>
           )}
           {error && <p className="mt-4 text-red-600">{error}</p>} 

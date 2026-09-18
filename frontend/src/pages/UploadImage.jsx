@@ -14,6 +14,7 @@ const UploadImage = () => {
     const [imageURL, setImageURL] = useState('')
     const [isRetrieving, setIsRetrieving] = useState(false)
     const [retrievedImageURL, setRetrievedImageURL] = useState('')
+    const [retrievedImageName, setRetrievedImageName] = useState('')
     const { code: urlCode } = useParams()
 
     const handleSubmitUpload = async (event) => {
@@ -57,6 +58,7 @@ const UploadImage = () => {
             return setError('Failed to retrieve image. Please check the code and try again.')
           }
           const data = await response.json()
+          setRetrievedImageName(data.content.fileName)
           setRetrievedImageURL(data.content.fileUrl)
         }catch(err){
           setError(err.message || 'Unable to retrieve image')
@@ -166,6 +168,13 @@ const UploadImage = () => {
             <div className="mt-4 flex flex-col items-center">
               <p className="mb-2 text-slate-400">Retrieved Image:</p>
               <img src={retrievedImageURL} alt="Retrieved" className="max-h-80 rounded-md border border-slate-600" />
+              <a
+                href={retrievedImageURL}
+                download={retrievedImageName}
+                className="mt-2 rounded-md bg-cyan-400 px-4 py-2 font-semibold text-slate-950 hover:bg-cyan-500"
+              >
+                Download
+              </a>
             </div>
           )}
           {error && <p className="mt-4 text-red-600">{error}</p>} 

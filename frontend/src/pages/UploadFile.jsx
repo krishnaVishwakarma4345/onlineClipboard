@@ -13,6 +13,7 @@ const UploadFile = () => {
     const [isCopied, setIsCopied] = useState(false)
     const [file, setFile] = useState(null)
     const [retrievedFileURL, setRetrievedFileURL] = useState('')
+    const [retrievedFileName, setRetrievedFileName] = useState('')
     const { code: urlCode } = useParams()
 
     const HandleOnUpload = async (event) => {
@@ -53,6 +54,7 @@ const UploadFile = () => {
                 return setError('Failed to retrieve file. Please try again.')
             }
             const data = await response.json()
+            setRetrievedFileName(data.content.fileName)
             setRetrievedFileURL(data.content.fileUrl)
         }catch(err){
             setError('An error occurred while retrieving the file.')
@@ -150,8 +152,14 @@ const UploadFile = () => {
                 </button>
                 {retrievedFileURL && (
                     <div className="mt-4 flex flex-col items-center">
-                    <p className=" break-all mb-2 text-slate-400">Retrieved File: {retrievedFileURL}
-                        <br /> paste it into your browser to download it.</p>
+                    <p className="mb-2 text-slate-400">Preview is not available for this file type.</p>
+                    <a
+                        href={retrievedFileURL}
+                        download={retrievedFileName}
+                        className="mt-2 rounded-md bg-cyan-400 px-4 py-2 font-semibold text-slate-950 hover:bg-cyan-500"
+                    >
+                        Download
+                    </a>
                     </div>
                 )}
                 {error && <p className="mt-4 text-red-600">{error}</p>} 
