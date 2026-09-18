@@ -85,8 +85,8 @@ const UploadVideo = () => {
       <SwitchButton upload={upload} setUpload={setUpload} />
       {upload ? (
         <form onSubmit={HandleSubmitUpload} className="w-full max-w-lg rounded-lg border border-slate-800 bg-slate-900 p-6 shadow-lg shadow-slate-950/30">
-          <h1 className="mb-2 text-2xl font-bold">Upload File</h1>
-          <p className="mb-6 text-slate-400">Save File and share the generated code.</p>
+          <h1 className="mb-2 text-2xl font-bold">Upload Video</h1>
+          <p className="mb-6 text-slate-400">Save Video and share the generated code.</p>
           <input
               onChange={InputChangeHandler}
               type="file"

@@ -34,7 +34,7 @@ const clipboardSchema = new Schema({
     },
     expiresAt: {
         type: Date,
-        default: () => new Date(Date.now() + 2 * 60 * 1000),
+        default: () => new Date(Date.now() + 10 * 60 * 1000),
         required: true
     }
 })
