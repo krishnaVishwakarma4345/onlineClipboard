@@ -1,7 +1,7 @@
 import ApiError from "../utils/ApiError.js";
 import ApiResponse from "../utils/ApiResponse.js";
 import Clipboard from "../models/clipboard.models.js";
-import {uploadOnCloudinary} from "../services/uploadOnCloudinary.js";
+import {uploadOnCloudinary, generateDownloadUrl} from "../services/uploadOnCloudinary.js";
 
 
 const AddTextToClipboard = async (req, res) =>{
@@ -44,12 +44,13 @@ const AddImageToClipboard = async (req, res) =>{
     if(!response){
         throw new ApiError(500, "Failed to upload image to cloudinary");
     }
-
+    const downloadUrl = generateDownloadUrl(response.public_id, response.resource_type, response.original_filename, response.format);
+console.log(response);
     const type = "image";
     const code = Math.floor(100000 + Math.random() * 900000); // Generate a random 6-digit code
     const newClipboard = await Clipboard.create({
         type,
-        fileUrl: response.secure_url,
+        fileUrl: downloadUrl,
         code,
         filePublicId: response.public_id,
         resourceType: response.resource_type,
@@ -97,11 +98,12 @@ const AddFileToClipboard = async (req,res) => {
     if(!response){
         throw new ApiError(500, "Failed to upload file to cloudinary");
     }
+    const downloadUrl = generateDownloadUrl(response.public_id, response.resource_type, response.original_filename, response.format);
     const type = "file";
     const code = Math.floor(100000 + Math.random() * 900000); // Generate a random 6-digit code
     const newClipboard = await Clipboard.create({
         type,
-        fileUrl: response.secure_url,
+        fileUrl: downloadUrl,
         code,
         filePublicId: response.public_id,
         resourceType: response.resource_type,
@@ -139,11 +141,12 @@ const AddVideoToClipboard = async (req,res) => {
     if(!response){
         throw new ApiError(500, "Failed to upload video to cloudinary");
     }
+    const downloadUrl = generateDownloadUrl(response.public_id, response.resource_type, response.original_filename, response.format);
     const type = "video";
     const code = Math.floor(100000 + Math.random() * 900000); // Generate a random 6-digit code
     const newClipboard = await Clipboard.create({
         type,
-        fileUrl: response.secure_url,
+        fileUrl: downloadUrl,
         code,
         filePublicId: response.public_id,
         resourceType: response.resource_type,

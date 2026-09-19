@@ -157,7 +157,6 @@ const UploadVideo = () => {
               <video src={retrievedURL} controls className="max-h-80 rounded-md border border-slate-600" />
               <a
                 href={retrievedURL}
-                download={retrievedFileName}
                 className="mt-2 rounded-md bg-cyan-400 px-4 py-2 font-semibold text-slate-950 hover:bg-cyan-500"
               >
                 Download

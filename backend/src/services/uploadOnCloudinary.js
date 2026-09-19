@@ -32,4 +32,13 @@ const deleteFromCloudinary = async (publicId, resourceType) =>{
   }
 }
 
-export { uploadOnCloudinary, deleteFromCloudinary };
+const generateDownloadUrl = (publicId, resourceType, fileName, format) => {
+  return cloudinary.url(publicId, {
+    resource_type: resourceType,
+    type: 'upload',
+    flags: `attachment`,
+    format: format,
+  })
+}
+
+export { uploadOnCloudinary, deleteFromCloudinary, generateDownloadUrl };
