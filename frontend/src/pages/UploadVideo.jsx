@@ -10,6 +10,7 @@ const UploadVideo = () => {
   const [isRetrieving, setIsRetrieving] = useState(false);
   const [isCopied, setIsCopied] = useState(false);
   const [code, setCode] = useState('');
+  const [retrieveCode, setRetrieveCode] = useState('');
   const [error, setError] = useState('');
   const [file, setFile] = useState(null);
   const [retrievedURL, setRetrievedURL] = useState('');
@@ -65,7 +66,7 @@ const UploadVideo = () => {
 
   const HandleSubmitRetrieve = (event)=> {
     event.preventDefault();
-    retrieveFile(code);
+    retrieveFile(retrieveCode);
   }
 
   const InputChangeHandler = (event)=> {
@@ -77,7 +78,7 @@ const UploadVideo = () => {
   useEffect(()=>{
     if(urlCode){
       setUpload(false)
-      setCode(urlCode)
+      setRetrieveCode(urlCode)
       retrieveFile(urlCode)
     }
   },[urlCode])
@@ -123,7 +124,7 @@ const UploadVideo = () => {
 
                 <div className="mt-4 p-2 bg-white rounded-lg shadow-lg">
                     <QRCodeSVG
-                        value={`http://192.168.31.145:5173/api/clipboard/${code}`}
+                        value={`http://192.168.31.145:5173/video/${code}`}
                         size={200}
                     />
                 </div>
@@ -136,8 +137,8 @@ const UploadVideo = () => {
           <h1 className="mb-2 text-xl font-bold">Retrieve Video</h1>
           <p className="mb-6 text-slate-400">Enter the six-digit code for your saved video.</p>
           <input
-              value={code}
-              onChange={(event) => setCode(event.target.value.replace(/\D/g, '').slice(0, 6))}
+              value={retrieveCode}
+              onChange={(event) => setRetrieveCode(event.target.value.replace(/\D/g, '').slice(0, 6))}
               inputMode="numeric"
               pattern="[0-9]{6}"
               placeholder="123456"

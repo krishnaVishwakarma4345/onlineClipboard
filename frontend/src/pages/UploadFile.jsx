@@ -7,6 +7,7 @@ import copyToClipboard from '../utils/copyToClipboard.js'
 const UploadFile = () => {
     const [upload, setUpload] = useState(true)
     const [code, setCode] = useState('')
+    const [retrieveCode, setRetrieveCode] = useState('')
     const [error, setError] = useState('')
     const [isUploading, setIsUploading] = useState(false)
     const [isRetrieving, setIsRetrieving] = useState(false)
@@ -65,7 +66,10 @@ const UploadFile = () => {
 
     const HandleOnRetrieve = (event) => {
         event.preventDefault()
-        retrieveFile(code)
+        retrieveFile(retrieveCode)
+    }
+    const ChangeRetrieveCodeHandler = (event) => {
+        setRetrieveCode(event.target.value.replace(/\D/g, '').slice(0, 6))
     }
     const InputChangeHandler = (event) => {
         const selectedFile = event.target.files[0];
@@ -75,7 +79,7 @@ const UploadFile = () => {
 
     useEffect(()=>{
         if(urlCode){
-            setCode(urlCode)
+            setRetrieveCode(urlCode)
             setUpload(false)
             retrieveFile(urlCode)
         }
@@ -122,7 +126,7 @@ const UploadFile = () => {
 
                         <div className="mt-4 p-2 bg-white rounded-lg shadow-lg">
                             <QRCodeSVG
-                                value={`http://192.168.31.145:5173/api/clipboard/${code}`}
+                                value={`http://192.168.31.145:5173/file/${code}`}
                                 size={200}
                             />
                         </div>
@@ -135,8 +139,8 @@ const UploadFile = () => {
                 <h1 className="mb-2 text-xl font-bold">Retrieve File</h1>
                 <p className="mb-6 text-slate-400">Enter the six-digit code for your saved file.</p>
                 <input
-                    value={code}
-                    onChange={(event) => setCode(event.target.value.replace(/\D/g, '').slice(0, 6))}
+                    value={retrieveCode}
+                    onChange={ChangeRetrieveCodeHandler}
                     inputMode="numeric"
                     pattern="[0-9]{6}"
                     placeholder="123456"

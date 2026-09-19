@@ -6,7 +6,9 @@ import copyToClipboard from '../utils/copyToClipboard.js'
 
 const UploadText = () => {
   const [content, setContent] = useState('')
+  const [retrievedContent, setRetrievedContent] = useState('')
   const [code, setCode] = useState('')
+  const [retrieveCode, setRetrieveCode] = useState('')
   const [error, setError] = useState('')
   const [isUploading, setIsUploading] = useState(false)
   const [isCopied, setIsCopied] = useState(false)
@@ -23,7 +25,7 @@ const UploadText = () => {
       const result = await response.json()
       if (!response.ok) throw new Error(result.message || 'Unable to retrieve clipboard')
 
-      setContent(result.content.content)
+      setRetrievedContent(result.content.content)
     } catch (retrieveError) {
       setError(retrieveError.message)
     } finally {
@@ -33,12 +35,12 @@ const UploadText = () => {
 
   const handleSubmitRetrieve = (event) => {
     event.preventDefault()
-    retrieveClipboard(code)
+    retrieveClipboard(retrieveCode)
   }
 
   useEffect(()=>{
     if(urlCode){
-      setCode(urlCode)
+      setRetrieveCode(urlCode)
       setUpload(false)
       retrieveClipboard(urlCode)
     }
@@ -112,7 +114,7 @@ const UploadText = () => {
 
             <div className="mt-4 p-2 bg-white rounded-lg shadow-lg">
               <QRCodeSVG
-                value={`http://192.168.31.145:5173/retrieve/${code}`}
+                value={`http://192.168.31.145:5173/text/${code}`}
                 size={200}
               />
             </div>
@@ -126,8 +128,8 @@ const UploadText = () => {
         <h1 className="mb-2 text-2xl font-bold">Retrieve clipboard</h1>
         <p className="mb-6 text-slate-400">Enter the six-digit code for your saved text.</p>
         <input
-          value={code}
-          onChange={(event) => setCode(event.target.value.replace(/\D/g, '').slice(0, 6))}
+          value={retrieveCode}
+          onChange={(event) => setRetrieveCode(event.target.value.replace(/\D/g, '').slice(0, 6))}
           inputMode="numeric"
           pattern="[0-9]{6}"
           placeholder="123456"
@@ -141,9 +143,9 @@ const UploadText = () => {
         >
           {isRetrieving ? 'Retrieving...' : 'Retrieve'}
         </button>
-        {content && <div className="mt-4 whitespace-pre-wrap rounded-md bg-slate-950 p-3 font-sans text-slate-300">
-          <pre className="mt-4 whitespace-pre-wrap rounded-md bg-slate-950 p-3 font-sans text-slate-300">{content}</pre>
-          <button type="button" className="mt-4 rounded-md bg-cyan-400 px-4 py-2 font-semibold text-slate-950 " onClick={ () => copyToClipboard({ data: content, method: setIsCopied }) }>{isCopied?'Copied!':'Copy'}</button></div>}
+        {retrievedContent && <div className="mt-4 whitespace-pre-wrap rounded-md bg-slate-950 p-3 font-sans text-slate-300">
+          <pre className="mt-4 whitespace-pre-wrap rounded-md bg-slate-950 p-3 font-sans text-slate-300">{retrievedContent}</pre>
+          <button type="button" className="mt-4 rounded-md bg-cyan-400 px-4 py-2 font-semibold text-slate-950 " onClick={ () => copyToClipboard({ data: retrievedContent, method: setIsCopied }) }>{isCopied?'Copied!':'Copy'}</button></div>}
         {error && <p className="mt-4 text-red-600">{error}</p>}
       </form> }
     </div>

@@ -45,7 +45,6 @@ const AddImageToClipboard = async (req, res) =>{
         throw new ApiError(500, "Failed to upload image to cloudinary");
     }
     const downloadUrl = generateDownloadUrl(response.public_id, response.resource_type, response.original_filename, response.format);
-console.log(response);
     const type = "image";
     const code = Math.floor(100000 + Math.random() * 900000); // Generate a random 6-digit code
     const newClipboard = await Clipboard.create({

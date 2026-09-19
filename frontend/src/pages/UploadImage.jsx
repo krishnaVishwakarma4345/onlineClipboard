@@ -6,6 +6,7 @@ import copyToClipboard from '../utils/copyToClipboard.js'
 
 const UploadImage = () => {
     const [code, setCode] = useState('')
+    const [retrieveCode, setRetrieveCode] = useState('')
     const [error, setError] = useState('')
     const [isUploading, setIsUploading] = useState(false)
     const [isCopied, setIsCopied] = useState(false)
@@ -47,7 +48,7 @@ const UploadImage = () => {
     const handleSubmitRetrieve = (event) => {
         event.preventDefault()
         setRetrievedImageURL('')
-        retrieveImage(code)
+        retrieveImage(retrieveCode)
     }
     const retrieveImage = async (clipboardCode) => {
         setError('')
@@ -83,7 +84,7 @@ const UploadImage = () => {
 
     useEffect(()=>{
       if(!urlCode) return
-      setCode(urlCode)
+      setRetrieveCode(urlCode)
       setUpload(false)
       setRetrievedImageURL('')
       retrieveImage(urlCode)
@@ -135,7 +136,7 @@ const UploadImage = () => {
 
               <div className="mt-4 p-2 bg-white rounded-lg shadow-lg">
                 <QRCodeSVG
-                  value={`http://192.168.31.145:5173/retrieve/${code}`}
+                  value={`http://192.168.31.145:5173/image/${code}`}
                   size={200}
                 />
               </div>
@@ -149,8 +150,8 @@ const UploadImage = () => {
           <h1 className="mb-2 text-xl font-bold">Retrieve Image</h1>
           <p className="mb-6 text-slate-400">Enter the six-digit code for your saved image.</p>
           <input
-            value={code}
-            onChange={(event) => setCode(event.target.value.replace(/\D/g, '').slice(0, 6))}
+            value={retrieveCode}
+            onChange={(event) => setRetrieveCode(event.target.value.replace(/\D/g, '').slice(0, 6))}
             inputMode="numeric"
             pattern="[0-9]{6}"
             placeholder="123456"
