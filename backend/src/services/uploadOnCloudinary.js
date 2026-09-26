@@ -32,7 +32,7 @@ const deleteFromCloudinary = async (publicId, resourceType) =>{
   }
 }
 
-const generateDownloadUrl = (publicId, resourceType, fileName, format) => {
+const generateDownloadUrl = (publicId, resourceType, format) => {
   return cloudinary.url(publicId, {
     resource_type: resourceType,
     type: 'upload',

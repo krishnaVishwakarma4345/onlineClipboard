@@ -27,7 +27,7 @@ const UploadText = () => {
 
       setRetrievedContent(result.content.content)
     } catch (retrieveError) {
-      setError(retrieveError.message)
+      setError(retrieveError.message || 'An error occurred while retrieving the text.')
     } finally {
       setIsRetrieving(false)
     }
@@ -65,7 +65,7 @@ const UploadText = () => {
       setCode(String(result.content.code))
       setContent('')
     } catch (uploadError) {
-      setError(uploadError.message)
+      setError(uploadError.message || 'An error occurred while uploading the text.')
     } finally {
       setIsUploading(false)
     }

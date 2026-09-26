@@ -39,7 +39,7 @@ const UploadFile = () => {
             const data = await response.json()
             setCode(String(data.content.code))
         }catch(err){
-            setError('An error occurred while uploading the file.')
+            setError( err.message || 'An error occurred while uploading the file.')
         }finally{
             setIsUploading(false)
         }
@@ -58,7 +58,7 @@ const UploadFile = () => {
             setRetrievedFileName(data.content.fileName)
             setRetrievedFileURL(data.content.fileUrl)
         }catch(err){
-            setError('An error occurred while retrieving the file.')
+            setError( err.message || 'An error occurred while retrieving the file.')
         }finally{
             setIsRetrieving(false)
         }

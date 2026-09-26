@@ -44,7 +44,7 @@ const AddImageToClipboard = async (req, res) =>{
     if(!response){
         throw new ApiError(500, "Failed to upload image to cloudinary");
     }
-    const downloadUrl = generateDownloadUrl(response.public_id, response.resource_type, response.original_filename, response.format);
+    const downloadUrl = generateDownloadUrl(response.public_id, response.resource_type, response.format);
     const type = "image";
     const code = Math.floor(100000 + Math.random() * 900000); // Generate a random 6-digit code
     const newClipboard = await Clipboard.create({
@@ -97,7 +97,7 @@ const AddFileToClipboard = async (req,res) => {
     if(!response){
         throw new ApiError(500, "Failed to upload file to cloudinary");
     }
-    const downloadUrl = generateDownloadUrl(response.public_id, response.resource_type, response.original_filename, response.format);
+    const downloadUrl = generateDownloadUrl(response.public_id, response.resource_type, response.format);
     const type = "file";
     const code = Math.floor(100000 + Math.random() * 900000); // Generate a random 6-digit code
     const newClipboard = await Clipboard.create({
@@ -140,7 +140,7 @@ const AddVideoToClipboard = async (req,res) => {
     if(!response){
         throw new ApiError(500, "Failed to upload video to cloudinary");
     }
-    const downloadUrl = generateDownloadUrl(response.public_id, response.resource_type, response.original_filename, response.format);
+    const downloadUrl = generateDownloadUrl(response.public_id, response.resource_type, response.format);
     const type = "video";
     const code = Math.floor(100000 + Math.random() * 900000); // Generate a random 6-digit code
     const newClipboard = await Clipboard.create({

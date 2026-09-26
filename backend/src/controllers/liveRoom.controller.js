@@ -1,0 +1,74 @@
+import ApiError from "../utils/ApiError.js";
+import { uploadOnCloudinary, generateDownloadUrl } from "../services/uploadOnCloudinary.js";
+import { broadcastToRoom } from "../utils/liveRoomSocket.js";
+import { getRoomMembers, isRoomAvailable } from "../services/liveRoomManager.js";
+
+const uploadLiveRoomFile = async (req, res) => {
+    const { roomCode } = req.params;
+
+    if (!isRoomAvailable(roomCode)) {
+        throw new ApiError(404, "Live room not found");
+    }
+
+    if (!req.file) {
+        throw new ApiError(400, "A file is required");
+    }
+
+    const allowedTypes = [
+        "image",
+        "video",
+        "raw",
+    ];
+
+    let resourceType = "raw";
+
+    if (req.file.mimetype.startsWith("image/")) {
+        resourceType = "image";
+    }
+
+    if (req.file.mimetype.startsWith("video/")) {
+        resourceType = "video";
+    }
+
+    if (!allowedTypes.includes(resourceType)) {
+        throw new ApiError(400, "Unsupported file type");
+    }
+
+    const cloudinaryResponse = await uploadOnCloudinary(
+        req.file.path,
+        resourceType
+    );
+
+    if (!cloudinaryResponse) {
+        throw new ApiError(500, "Failed to upload file");
+    }
+
+    const fileUrl = generateDownloadUrl(
+        cloudinaryResponse.public_id,
+        cloudinaryResponse.resource_type,
+        cloudinaryResponse.format
+    );
+
+    const fileMessage = {
+        type: "room.file",
+        fileName: req.file.originalname,
+        fileUrl,
+        fileType: resourceType,
+        mimeType: req.file.mimetype,
+        uploadedAt: new Date().toISOString(),
+    };
+
+    const roomMembers = getRoomMembers(roomCode);
+
+    broadcastToRoom(roomMembers, fileMessage);
+
+    return res.status(201).json({
+        status: 201,
+        message: "File uploaded and shared with the room",
+        content: fileMessage,
+    });
+};
+
+export {
+    uploadLiveRoomFile,
+};

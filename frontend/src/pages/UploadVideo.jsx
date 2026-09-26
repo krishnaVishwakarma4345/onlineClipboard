@@ -30,7 +30,7 @@ const UploadVideo = () => {
       setRetrievedFileName(data.content.fileName)
       setRetrievedURL(data.content.fileUrl)
     } catch (error) {
-      setError('An error occurred while retrieving the video.')  
+      setError(error.message || 'An error occurred while retrieving the video.')  
     }finally{
       setIsRetrieving(false);
     }
@@ -58,7 +58,7 @@ const UploadVideo = () => {
       }
       setCode(String(data.content.code));
     } catch (error) {
-      setError('An error occurred while uploading the video.')  
+      setError( error.message || 'An error occurred while uploading the video.')  
     } finally{
       setIsUploading(false)
     } 

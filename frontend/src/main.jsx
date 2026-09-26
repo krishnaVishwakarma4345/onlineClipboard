@@ -10,6 +10,7 @@ import UploadImage from './pages/UploadImage.jsx';
 import Home from './pages/Home.jsx';
 import UploadFile from './pages/UploadFile.jsx';
 import UploadVideo from './pages/UploadVideo.jsx';
+import LiveClipboard from "./pages/LiveClipboard.jsx";
 
 const router = createBrowserRouter(
   createRoutesFromElements(
@@ -25,6 +26,7 @@ const router = createBrowserRouter(
       <Route path="/video/:code" element={<UploadVideo />} />
       <Route path="/retrieve/:code" element={<Retrieve />} />
       <Route path="/retrieve" element={<Retrieve />} />
+      <Route path="/live" element={<LiveClipboard />} />
     </Route>
   )
 );

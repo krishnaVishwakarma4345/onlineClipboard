@@ -14,6 +14,9 @@ const NavBar = () => {
                         <Link to="/image" className="hover:text-cyan-400">Image</Link>
                         <Link to="/file" className="hover:text-cyan-400">File</Link>
                         <Link to="/video" className="hover:text-cyan-400">Video</Link>
+                        <Link to="/live" className="hover:text-cyan-400">
+                            Live Clipboard
+                        </Link>
                         {/* <Link to="/retrieve" className="hover:text-cyan-400">Retrieve</Link> */}
                     </div>
                 </div>
