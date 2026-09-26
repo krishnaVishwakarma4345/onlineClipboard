@@ -15,10 +15,11 @@ const LiveClipboard = () => {
         createRoom,
         joinRoom,
         sendText,
+        leaveRoom,
     } = useLiveRoomSocket();
 
     useEffect(() => {
-        const latestEvent = events[events.length - 1];
+        const latestEvent = events[0];
 
         if (!latestEvent) {
             return;
@@ -38,15 +39,15 @@ const LiveClipboard = () => {
 
         if (latestEvent.type === "room.text") {
             setMessages((previousMessages) => [
-                ...previousMessages,
                 latestEvent,
+                ...previousMessages,
             ]);
         }
 
         if (latestEvent.type === "room.file") {
             setMessages((previousMessages) => [
-                ...previousMessages,
                 latestEvent,
+                ...previousMessages,
             ]);
         }
 
@@ -112,6 +113,14 @@ const LiveClipboard = () => {
             setError(uploadError.message);
         }
     };
+
+    const handleLeaveRoom = () => {
+        leaveRoom();
+        setScreen("options");
+        setRoomCode("");
+        setMessages([]);
+        setError("");
+    }
 
     return (
         <main className="min-h-lvh bg-slate-950 px-4 py-12 text-slate-100 sm:px-8">
@@ -224,6 +233,13 @@ const LiveClipboard = () => {
                                         }}
                                     />
                                 </label>
+                                <button
+                                    type="button"
+                                    className="ml-auto rounded-md border border-slate-700 px-5 py-3 font-semibold text-slate-200 transition hover:border-red-400 hover:text-red-300"
+                                    onClick={handleLeaveRoom}
+                                >
+                                    Leave Room
+                                </button>
                             </div>
                         </form>
 

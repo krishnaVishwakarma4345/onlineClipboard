@@ -4,10 +4,6 @@ import { upload } from "../middleware/multer.middleware.js";
 
 const router = Router();
 
-router.post(
-    "/live-rooms/:roomCode/files",
-    upload.single("file"),
-    uploadLiveRoomFile
-);
+router.route("/live-rooms/:roomCode/files").post( upload.single("file"), uploadLiveRoomFile );
 
 export default router;

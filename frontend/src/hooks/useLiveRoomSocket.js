@@ -32,8 +32,8 @@ const useLiveRoomSocket = () => {
                 }
 
                 setEvents((previousEvents) => [
-                    ...previousEvents,
                     message,
+                    ...previousEvents,
                 ]);
             } catch {
                 console.error("Received invalid WebSocket message");
