@@ -4,7 +4,7 @@ const Header = () => {
   return (
     <div>
         {/* //create a responsive header for online clipboard app */}
-        <header className="bg-blue-500 text-white p-4">
+        <header className="bg-amber-400 text-[#061a1a] p-4">
 
         </header>
     </div>

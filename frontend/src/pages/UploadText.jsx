@@ -72,36 +72,36 @@ const UploadText = () => {
   }
 
   return (
-    <div className="flex min-h-lvh flex-col items-center gap-8 bg-slate-950 px-4 py-12 text-slate-100">
+    <div className="flex min-h-lvh flex-col items-center gap-8 bg-[#061a1a] px-4 py-12 text-[#ecfdf5]">
       
       <SwitchButton upload={upload} setUpload={setUpload} />
       
-      {upload ? <form onSubmit={handleSubmitUpload} className="w-full max-w-lg rounded-lg border border-slate-800 bg-slate-900 p-6 shadow-lg shadow-slate-950/30">
+      {upload ? <form onSubmit={handleSubmitUpload} className="w-full max-w-lg rounded-lg border border-[#24514d] bg-[#102b2b] p-6 shadow-lg shadow-[#061a1a]/30">
         <h1 className="mb-2 text-2xl font-bold">Upload Text clipboard</h1>
-        <p className="mb-6 text-slate-400">Save text and share the generated code.</p>
+        <p className="mb-6 text-[#9cc9c1]">Save text and share the generated code.</p>
         <textarea
           value={content}
           onChange={(event) => setContent(event.target.value)}
           placeholder="Enter text here..."
           required
           rows="8"
-          className="w-full resize-y rounded-md border border-slate-700 bg-slate-950 p-3 text-slate-100 placeholder:text-slate-500"
+          className="w-full resize-y rounded-md border border-[#35615c] bg-[#061a1a] p-3 text-[#ecfdf5] placeholder:text-[#6f9f97]"
         />
         <button
           type="submit"
           disabled={isUploading}
-          className="mt-4 rounded-md bg-cyan-400 px-4 py-2 font-semibold text-slate-950 disabled:cursor-not-allowed disabled:opacity-50"
+          className="mt-4 rounded-md bg-teal-300 px-4 py-2 font-semibold text-[#061a1a] disabled:cursor-not-allowed disabled:opacity-50"
         >
           {isUploading ? 'Uploading...' : 'Upload'}
         </button>
         {code && (
           <div className="mt-6 flex flex-col items-center">
-            <p className="mt-4 rounded-md bg-cyan-400/15 p-3 text-cyan-300">
+            <p className="mt-4 rounded-md bg-amber-400/15 p-3 text-amber-200">
               Your code: <strong>{code} </strong>
 
               <button
                 type="button"
-                className="mt-4 rounded-md bg-cyan-400 px-4 py-2 font-semibold text-slate-950"
+                className="mt-4 rounded-md bg-teal-300 px-4 py-2 font-semibold text-[#061a1a]"
                 onClick={() => copyToClipboard({ data: code, method: setIsCopied })}
               >
                 {isCopied ? 'Copied!' : 'Copy'}
@@ -124,9 +124,9 @@ const UploadText = () => {
 
       </form> 
       : 
-      <form onSubmit={handleSubmitRetrieve} className="w-full max-w-lg rounded-lg border border-slate-800 bg-slate-900 p-6 shadow-lg shadow-slate-950/30">
+      <form onSubmit={handleSubmitRetrieve} className="w-full max-w-lg rounded-lg border border-[#24514d] bg-[#102b2b] p-6 shadow-lg shadow-[#061a1a]/30">
         <h1 className="mb-2 text-2xl font-bold">Retrieve clipboard</h1>
-        <p className="mb-6 text-slate-400">Enter the six-digit code for your saved text.</p>
+        <p className="mb-6 text-[#9cc9c1]">Enter the six-digit code for your saved text.</p>
         <input
           value={retrieveCode}
           onChange={(event) => setRetrieveCode(event.target.value.replace(/\D/g, '').slice(0, 6))}
@@ -134,18 +134,18 @@ const UploadText = () => {
           pattern="[0-9]{6}"
           placeholder="123456"
           required
-          className="w-full rounded-md border border-slate-700 bg-slate-950 p-3 text-slate-100 placeholder:text-slate-500"
+          className="w-full rounded-md border border-[#35615c] bg-[#061a1a] p-3 text-[#ecfdf5] placeholder:text-[#6f9f97]"
         />
         <button
           type="submit"
           disabled={isRetrieving}
-          className="mt-4 rounded-md bg-cyan-400 px-4 py-2 font-semibold text-slate-950 disabled:cursor-not-allowed disabled:opacity-50"
+          className="mt-4 rounded-md bg-teal-300 px-4 py-2 font-semibold text-[#061a1a] disabled:cursor-not-allowed disabled:opacity-50"
         >
           {isRetrieving ? 'Retrieving...' : 'Retrieve'}
         </button>
-        {retrievedContent && <div className="mt-4 whitespace-pre-wrap rounded-md bg-slate-950 p-3 font-sans text-slate-300">
-          <pre className="mt-4 whitespace-pre-wrap rounded-md bg-slate-950 p-3 font-sans text-slate-300">{retrievedContent}</pre>
-          <button type="button" className="mt-4 rounded-md bg-cyan-400 px-4 py-2 font-semibold text-slate-950 " onClick={ () => copyToClipboard({ data: retrievedContent, method: setIsCopied }) }>{isCopied?'Copied!':'Copy'}</button></div>}
+        {retrievedContent && <div className="mt-4 whitespace-pre-wrap rounded-md bg-[#061a1a] p-3 font-sans text-[#b7e3d9]">
+          <pre className="mt-4 whitespace-pre-wrap rounded-md bg-[#061a1a] p-3 font-sans text-[#b7e3d9]">{retrievedContent}</pre>
+          <button type="button" className="mt-4 rounded-md bg-teal-300 px-4 py-2 font-semibold text-[#061a1a] " onClick={ () => copyToClipboard({ data: retrievedContent, method: setIsCopied }) }>{isCopied?'Copied!':'Copy'}</button></div>}
         {error && <p className="mt-4 text-red-600">{error}</p>}
       </form> }
     </div>

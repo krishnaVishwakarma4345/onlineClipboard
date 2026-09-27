@@ -2,7 +2,7 @@ import ApiError from "../utils/ApiError.js";
 import ApiResponse from "../utils/ApiResponse.js";
 import Clipboard from "../models/clipboard.models.js";
 import {uploadOnCloudinary, generateDownloadUrl} from "../services/uploadOnCloudinary.js";
-
+import fs from "fs";
 
 const AddTextToClipboard = async (req, res) =>{
     const { content } = req.body;
@@ -36,6 +36,7 @@ const AddImageToClipboard = async (req, res) =>{
     }
 
     if((imageSize > 5 * 1024 * 1024) || (mimeType !== "image/jpeg" && mimeType !== "image/png" && mimeType !== "image/webp")){
+        fs.unlinkSync(imagePaths);
         throw new ApiError(400, "File size should be less than 5MB and only JPEG, PNG, or WEBP formats are allowed");
     }
 
@@ -87,9 +88,11 @@ const AddFileToClipboard = async (req,res) => {
         throw new ApiError(400, "At least one file is required");
     }
     if(fileSize > 10 * 1024 * 1024){
+        fs.unlinkSync(filePath);
         throw new ApiError(400, "File size should be less than 10MB");
     }
     if(!allowedMimeTypes.includes(mimeType)){
+        fs.unlinkSync(filePath);
         throw new ApiError(400, "Only PDF, DOC, and DOCX formats are allowed");
     }
     const resourceType = "raw";
@@ -130,9 +133,11 @@ const AddVideoToClipboard = async (req,res) => {
         throw new ApiError(400, "At least one video is required");
     }
     if(fileSize > 50 * 1024 * 1024){
+        fs.unlinkSync(filePath);
         throw new ApiError(400, "Video size should be less than 50MB");
     }
     if(!allowedVideoMimeTypes.includes(mimeType)){
+        fs.unlinkSync(filePath);
         throw new ApiError(400, "Only MP4, WEBM, MOV, AVI, and MKV formats are allowed");
     }
     const resourceType = "video";

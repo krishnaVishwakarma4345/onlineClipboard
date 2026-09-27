@@ -2,16 +2,18 @@ import ApiError from "../utils/ApiError.js";
 import { uploadOnCloudinary, generateDownloadUrl } from "../services/uploadOnCloudinary.js";
 import { broadcastToRoom } from "../utils/liveRoomSocket.js";
 import { getRoomMembers, isRoomAvailable } from "../services/liveRoomManager.js";
+import fs from "fs";
 
 const uploadLiveRoomFile = async (req, res) => {
     const { roomCode } = req.params;
 
-    if (!isRoomAvailable(roomCode)) {
-        throw new ApiError(404, "Live room not found");
-    }
-
+    
     if (!req.file) {
         throw new ApiError(400, "A file is required");
+    }
+    if (!isRoomAvailable(roomCode)) {
+        fs.unlinkSync(req.file.path);
+        throw new ApiError(404, "Live room not found");
     }
 
     const allowedTypes = [
@@ -40,6 +42,7 @@ const uploadLiveRoomFile = async (req, res) => {
     );
 
     if (!cloudinaryResponse) {
+        fs.unlinkSync(req.file.path);
         throw new ApiError(500, "Failed to upload file");
     }
 

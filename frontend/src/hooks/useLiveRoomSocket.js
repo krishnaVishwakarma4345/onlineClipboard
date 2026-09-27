@@ -41,6 +41,7 @@ const useLiveRoomSocket = () => {
         });
 
         socket.addEventListener("close", () => {
+            console.log("WebSocket closed", socket.readyState);
             setConnectionStatus("disconnected");
         });
 
@@ -49,6 +50,7 @@ const useLiveRoomSocket = () => {
         });
 
         return () => {
+            console.log("Cleanup closing WebSocket:", socket.readyState);
             socket.close();
             socketRef.current = null;
         };
