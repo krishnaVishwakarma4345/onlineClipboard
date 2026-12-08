@@ -114,7 +114,7 @@ const UploadText = () => {
 
             <div className="mt-4 p-2 bg-white rounded-lg shadow-lg">
               <QRCodeSVG
-                value={`${import.meta.env.VITE_API_URL}/text/${code}`}
+                value={`${import.meta.env.VITE_APP_URL}/text/${code}`}
                 size={200}
               />
             </div>

@@ -124,7 +124,7 @@ const UploadVideo = () => {
 
                 <div className="mt-4 p-2 bg-white rounded-lg shadow-lg">
                     <QRCodeSVG
-                        value={`${import.meta.env.VITE_API_URL}/video/${code}`}
+                        value={`${import.meta.env.VITE_APP_URL}/video/${code}`}
                         size={200}
                     />
                 </div>
