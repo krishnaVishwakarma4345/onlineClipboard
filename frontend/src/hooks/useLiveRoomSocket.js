@@ -2,8 +2,7 @@ import { useEffect, useRef, useState } from "react";
 
 const getWebSocketUrl = () => {
     return (
-        import.meta.env.VITE_LIVE_ROOM_WS_URL ||
-        `ws://${window.location.hostname}:8000/live-room`
+        import.meta.env.VITE_WS_URL
     );
 };
 

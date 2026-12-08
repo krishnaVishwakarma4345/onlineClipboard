@@ -21,7 +21,7 @@ const UploadText = () => {
     setContent('')
     setIsRetrieving(true)
     try {
-      const response = await fetch(`http://192.168.31.145:8000/api/clipboard/${clipboardCode}`)
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/api/clipboard/${clipboardCode}`)
       const result = await response.json()
       if (!response.ok) throw new Error(result.message || 'Unable to retrieve clipboard')
 
@@ -53,7 +53,7 @@ const UploadText = () => {
     setIsUploading(true)
 
     try {
-      const response = await fetch(`http://192.168.31.145:8000/api/textClipboard`, {
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/api/textClipboard`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ content }),
@@ -114,7 +114,7 @@ const UploadText = () => {
 
             <div className="mt-4 p-2 bg-white rounded-lg shadow-lg">
               <QRCodeSVG
-                value={`http://192.168.31.145:5173/text/${code}`}
+                value={`${import.meta.env.VITE_APP_URL}/text/${code}`}
                 size={200}
               />
             </div>

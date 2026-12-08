@@ -29,7 +29,7 @@ const UploadFile = () => {
         const formData = new FormData()
         formData.append('file', file)
         try{
-            const response = await fetch(`http://192.168.31.145:8000/api/fileClipboard`, {
+            const response = await fetch(`${import.meta.env.VITE_API_URL}/api/fileClipboard`, {
                 method: 'POST',
                 body: formData
             })
@@ -50,7 +50,7 @@ const UploadFile = () => {
         setError('')
         setIsRetrieving(true)
         try{
-            const response = await fetch(`http://192.168.31.145:8000/api/clipboard/${clipboardCode}`)
+            const response = await fetch(`${import.meta.env.VITE_API_URL}/api/clipboard/${clipboardCode}`)
             if(!response.ok){
                 return setError('Failed to retrieve file. Please try again.')
             }
@@ -126,7 +126,7 @@ const UploadFile = () => {
 
                         <div className="mt-4 p-2 bg-white rounded-lg shadow-lg">
                             <QRCodeSVG
-                                value={`http://192.168.31.145:5173/file/${code}`}
+                                value={`${import.meta.env.VITE_APP_URL}/file/${code}`}
                                 size={200}
                             />
                         </div>

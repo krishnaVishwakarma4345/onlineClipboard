@@ -14,7 +14,7 @@ const Retrieve = () => {
     setContent('')
     setIsRetrieving(true)
     try {
-      const response = await fetch(`http://192.168.31.145:8000/api/clipboard/${clipboardCode}`)
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/api/clipboard/${clipboardCode}`)
       const result = await response.json()
       if (!response.ok) throw new Error(result.message || 'Unable to retrieve clipboard')
 

@@ -22,7 +22,7 @@ const UploadVideo = () => {
     setIsRetrieving(true)
     setRetrievedURL('')
     try {
-      const response = await fetch(`http://192.168.31.145:8000/api/clipboard/${clipboardCode}`) 
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/api/clipboard/${clipboardCode}`) 
       const data = await response.json();
       if(!response.ok){
         return setError('Failed to retrieve video. Please try again.')
@@ -48,7 +48,7 @@ const UploadVideo = () => {
     try {
       const formdata = new FormData();
       formdata.append('video',file);
-      const response = await fetch(`http://192.168.31.145:8000/api/videoClipboard`,{
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/api/videoClipboard`,{
         method:"POST",
         body: formdata
       })  
@@ -124,7 +124,7 @@ const UploadVideo = () => {
 
                 <div className="mt-4 p-2 bg-white rounded-lg shadow-lg">
                     <QRCodeSVG
-                        value={`http://192.168.31.145:5173/video/${code}`}
+                        value={`${import.meta.env.VITE_APP_URL}/video/${code}`}
                         size={200}
                     />
                 </div>

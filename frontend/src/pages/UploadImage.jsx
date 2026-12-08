@@ -30,7 +30,7 @@ const UploadImage = () => {
         const formData = new FormData()
         formData.append('image', imageFile)
         try{
-          const response = await fetch(`http://192.168.31.145:8000/api/imageClipboard`, {
+          const response = await fetch(`${import.meta.env.VITE_API_URL}/api/imageClipboard`, {
             method: 'POST',
             body: formData
           })
@@ -54,7 +54,7 @@ const UploadImage = () => {
         setError('')
         setIsRetrieving(true)
         try{
-          const response = await fetch(`http://192.168.31.145:8000/api/clipboard/${clipboardCode}`)
+          const response = await fetch(`${import.meta.env.VITE_API_URL}/api/clipboard/${clipboardCode}`)
           if (!response.ok){
             return setError('Failed to retrieve image. Please check the code and try again.')
           }
@@ -136,7 +136,7 @@ const UploadImage = () => {
 
               <div className="mt-4 p-2 bg-white rounded-lg shadow-lg">
                 <QRCodeSVG
-                  value={`http://192.168.31.145:5173/image/${code}`}
+                  value={`${import.meta.env.VITE_API_URL}/image/${code}`}
                   size={200}
                 />
               </div>

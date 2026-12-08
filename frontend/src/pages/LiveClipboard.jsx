@@ -95,7 +95,7 @@ const LiveClipboard = () => {
 
         try {
             const response = await fetch(
-                `http://192.168.31.145:8000/api/live-rooms/${roomCode}/files`,
+                `${import.meta.env.VITE_API_URL}/api/live-rooms/${roomCode}/files`,
                 {
                     method: "POST",
                     body: formData,
