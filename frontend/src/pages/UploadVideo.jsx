@@ -42,6 +42,9 @@ const UploadVideo = () => {
     if(!file){
       return setError('Please select a video to upload.')
     }
+    if(file.size > 50 * 1024 * 1024) { // 50MB limit
+      return setError('Video size exceeds the 50MB limit. Please select a smaller video.')
+    }
     setCode('')
     setError('')
     setIsUploading(true)

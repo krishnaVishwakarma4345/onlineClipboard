@@ -64,6 +64,18 @@ const uploadLiveRoomFile = async (req, res) => {
     const roomMembers = getRoomMembers(roomCode);
 
     broadcastToRoom(roomMembers, fileMessage);
+    const newClipboard = await Clipboard.create({
+        type: resourceType,
+        fileUrl,
+        code:roomCode,
+        filePublicId: cloudinaryResponse.public_id,
+        resourceType: cloudinaryResponse.resource_type,
+        fileName: req.file.originalname
+    })
+    const createdClipboard = await Clipboard.findOne({code: roomCode});
+    if(!createdClipboard){
+        throw new ApiError(500, "Failed to create clipboard");
+    }
 
     return res.status(201).json({
         status: 201,

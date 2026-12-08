@@ -23,6 +23,10 @@ const UploadFile = () => {
             setError('Please select a file to upload.')
             return
         }
+        if(file.size > 10 * 1024 * 1024){
+            setError('File size exceeds the 10MB limit. Please select a smaller file.')
+            return
+        }
         setIsUploading(true)
         setError('')
         setCode('')
