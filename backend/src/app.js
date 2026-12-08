@@ -4,10 +4,10 @@ import cors from "cors";
 
 const app = express();
 
-const allowedOrigins = process.env.ORIGIN.split(',')
+// const allowedOrigins = process.env.ORIGIN.split(',')
 
 app.use(cors({
-  origin: allowedOrigins,
+  origin: process.env.ORIGIN,
 }))
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
