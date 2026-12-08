@@ -2,6 +2,8 @@ import ApiError from "../utils/ApiError.js";
 import { uploadOnCloudinary, generateDownloadUrl } from "../services/uploadOnCloudinary.js";
 import { broadcastToRoom } from "../utils/liveRoomSocket.js";
 import { getRoomMembers, isRoomAvailable } from "../services/liveRoomManager.js";
+import Clipboard from "../models/clipboard.models.js";
+
 import fs from "fs";
 
 const uploadLiveRoomFile = async (req, res) => {
